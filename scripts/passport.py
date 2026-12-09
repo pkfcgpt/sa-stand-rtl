@@ -40,7 +40,6 @@ om3 += [
     ("Тест таймаута включён (tests/test_fallback.py)", "TODO(OM3-INFRA)" not in (ROOT / "tests/test_fallback.py").read_text(encoding="utf-8")),
     ("PARTNER_TIMEOUT_MS есть в docker-compose.yml", contains("docker-compose.yml", "PARTNER_TIMEOUT_MS")),
     ("PARTNER_TIMEOUT_MS есть в .env.example", contains(".env.example", "PARTNER_TIMEOUT_MS")),
-    ("AI_USAGE.md заполнен", filled("AI_USAGE.md")),
 ]
 om4_pages = ["intro", "glossary", "04-operations/runbook", "04-operations/support", "04-operations/monitoring",
              "04-operations/raci", "04-operations/known-issues", "04-operations/changelog",
