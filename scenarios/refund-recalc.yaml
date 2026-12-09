@@ -1,0 +1,22 @@
+# Заготовка сценария «Возврат с пересчётом бонусов и промокодов» (RTL-09…RTL-12).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: refund-recalc
+title: Возврат с пересчётом бонусов и промокодов
+feature_flag: FEATURE_REFUND_RECALC        # off | pilot | on
+entity: refund
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: REQUESTED → CALCULATED → APPROVED | MANUAL_REVIEW → COMPLETED
+states: [REQUESTED, CALCULATED]
+initial: REQUESTED
+actions:
+  calculate:                         # готовое действие: не переименовывайте его
+    from: [REQUESTED]
+    to: CALCULATED
+    roles: [cashier, system]
+    calls: loyalty.recalc                # обращение к внешней системе
+    on_fail: REQUESTED               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [calculate]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.

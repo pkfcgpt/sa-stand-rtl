@@ -1,0 +1,22 @@
+# Заготовка сценария «Персональные предложения в момент покупки» (RTL-05…RTL-08).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: personal-offer
+title: Персональные предложения в момент покупки
+feature_flag: FEATURE_PERSONAL_OFFER        # off | pilot | on
+entity: offer
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: ELIGIBLE → SHOWN → ACCEPTED | DISMISSED | SUPPRESSED
+states: [ELIGIBLE, SHOWN]
+initial: ELIGIBLE
+actions:
+  show:                         # готовое действие: не переименовывайте его
+    from: [ELIGIBLE]
+    to: SHOWN
+    roles: [system]
+    calls: campaigns.pick                # обращение к внешней системе
+    on_fail: ELIGIBLE               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [show]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.

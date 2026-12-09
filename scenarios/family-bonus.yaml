@@ -1,0 +1,22 @@
+# Заготовка сценария «Семейный бонусный аккаунт» (RTL-01…RTL-04).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: family-bonus
+title: Семейный бонусный аккаунт
+feature_flag: FEATURE_FAMILY_BONUS        # off | pilot | on
+entity: family_account
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: INVITED → ACTIVE → LEFT; списание бонусов — действие внутри ACTIVE
+states: [INVITED, ACTIVE]
+initial: INVITED
+actions:
+  accept_invite:                         # готовое действие: не переименовывайте его
+    from: [INVITED]
+    to: ACTIVE
+    roles: [owner]
+    calls: loyalty.link                # обращение к внешней системе
+    on_fail: INVITED               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [accept_invite]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.
