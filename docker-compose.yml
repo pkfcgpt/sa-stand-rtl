@@ -1,0 +1,10 @@
+services:
+  stand:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FEATURE_SAMPLE: "on"
+      PARTNER_MODE: "ok"                # ok | slow | down | duplicate | bad_data
+      PARTNER_SLOW_LATENCY_MS: "5000"
+      # TODO(OM3-INFRA): добавьте сюда флаг своего сценария и PARTNER_TIMEOUT_MS
