@@ -1,0 +1,142 @@
+{
+  "domain": {
+    "name": "Программа лояльности",
+    "title": "программа лояльности ретейлера: бонусы, предложения, возвраты",
+    "partner": "внешние сервисы (касса и бэкенд лояльности, кампании, платёжная система)",
+    "service_roles": [
+      "support"
+    ]
+  },
+  "users": [
+    {
+      "login": "owner_a",
+      "name": "Алла — владелец семейной группы, участник пилота",
+      "roles": [
+        "customer"
+      ],
+      "pilot": true
+    },
+    {
+      "login": "member_b",
+      "name": "Борис — участник семейной группы",
+      "roles": [
+        "customer"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "cashier",
+      "name": "Катя — кассир",
+      "roles": [
+        "cashier"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "support",
+      "name": "Савва — оператор поддержки",
+      "roles": [
+        "support"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "marketer",
+      "name": "Марк — маркетолог",
+      "roles": [
+        "marketer"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "system",
+      "name": "Система",
+      "roles": [
+        "system"
+      ],
+      "pilot": false
+    }
+  ],
+  "items": [
+    {
+      "id": "SAMPLE-1",
+      "scenario": "sample-request",
+      "owner": "owner_a",
+      "title": "Образец: заявка на справку (в пилоте)",
+      "state": "NEW",
+      "pilot": true,
+      "used": 0,
+      "limit": 1
+    },
+    {
+      "id": "SAMPLE-2",
+      "scenario": "sample-request",
+      "owner": "member_b",
+      "title": "Образец: заявка на справку (не в пилоте)",
+      "state": "NEW",
+      "pilot": false,
+      "used": 0,
+      "limit": 1
+    },
+    {
+      "id": "FB-101",
+      "scenario": "family-bonus",
+      "owner": "member_b",
+      "title": "Приглашение в семейную группу Аллы: общий баланс 2 400 бонусов, лимит участника 500",
+      "state": "INVITED",
+      "pilot": false,
+      "balance": 2400,
+      "spent": 0,
+      "limit": 500
+    },
+    {
+      "id": "FB-102",
+      "scenario": "family-bonus",
+      "owner": "owner_a",
+      "title": "Семейная группа Аллы: история списаний и покупок группы",
+      "state": "ACTIVE",
+      "pilot": true,
+      "balance": 2400,
+      "spent": 0,
+      "limit": 2400
+    },
+    {
+      "id": "PO-201",
+      "scenario": "personal-offer",
+      "owner": "owner_a",
+      "title": "Предложение: −15% на товары для новорождённых",
+      "state": "ELIGIBLE",
+      "pilot": true,
+      "category": "детские товары"
+    },
+    {
+      "id": "PO-202",
+      "scenario": "personal-offer",
+      "owner": "member_b",
+      "title": "Предложение: −10% на кофе в зёрнах",
+      "state": "ELIGIBLE",
+      "pilot": false,
+      "category": "продукты"
+    },
+    {
+      "id": "RF-301",
+      "scenario": "refund-recalc",
+      "owner": "owner_a",
+      "title": "Возврат кофеварки 7 900 ₽: списано 600 бонусов, промокод −10% на весь заказ",
+      "state": "REQUESTED",
+      "pilot": true,
+      "bonus_spent": 600,
+      "bonus_restored": 0
+    },
+    {
+      "id": "RF-302",
+      "scenario": "refund-recalc",
+      "owner": "member_b",
+      "title": "Частичный возврат заказа: один товар из трёх, начислено 120 бонусов",
+      "state": "REQUESTED",
+      "pilot": false,
+      "bonus_spent": 0,
+      "bonus_restored": 0
+    }
+  ]
+}
